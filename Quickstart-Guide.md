@@ -1,0 +1,3 @@
+# Overview
+
+This mod is best utilized with [Weak References](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content). Your mod should utilize these to add commands or tests to this mod, and to access methods from this mod. The largest benefit from these is that WorldGenTesting does _not_ have to be loaded for your mod to run. This guide will run through the basics of implementing a weak reference to WorldGenTesting in your mod. 
