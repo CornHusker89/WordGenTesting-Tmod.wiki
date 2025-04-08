@@ -1,38 +1,55 @@
 # Overview
 
-This mod is best utilized with [Weak References](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content). Your mod should utilize these to add commands or tests to this mod, and to access methods from this mod. The largest benefit from these is that WorldGenTesting does _not_ have to be loaded for your mod to run. This guide will run through the basics of implementing a weak reference to WorldGenTesting in your mod.
+Generation Testing (known by the identifier `WorldGenTesting`) is best utilized with [Weak References](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content). Your mod should utilize these to add commands or tests to this mod, and to access methods from this mod. The largest benefit from `Weak References` is that Generation Testing does _not_ have to be loaded for your mod to run. This guide will run through the basics of implementing a weak reference to Generation Testing in your mod.
 
 
 ## Setup
 
-You must add the line `weakReferences = WorldGenTesting` to your `build.txt` to tell tModLoader that your mod can use WorldGenTesting, but ensures WorldGenTesting is not required to load your mod.
+You must add the line `weakReferences = WorldGenTesting` to your `build.txt` to tell tModLoader that your mod can use Generation Testing, but ensures Generation Testing is not _required_ to load your mod.
 
-In your `.csproj`, add the lines:
+In your mod's `.csproj`, add the lines:
 ```
   <ItemGroup>
-    <Reference Include="MagicStorage">
+    <Reference Include="WorldGenTesting">
       <HintPath>(insert filepath to .dll here)</HintPath>
     </Reference>
   </ItemGroup>
 ```
-In my example, the filepath to the `.dll` was `..\..\ModReader\WorldGenTesting\WorldGenTesting.dll`, and it might be different for your project. This allows for your IDE to read WorldGenTesting's `.dll`, allowing autocomplete and other features.
+In my example, the filepath to WorldGenTesting's `.dll` was `..\..\ModReader\WorldGenTesting\WorldGenTesting.dll`, and it might be different for your project. Setting this path in the `.csproj` allows your IDE to read WorldGenTesting's `.dll`, allowing autocomplete and other useful features.
 
 ## Implementation
 
-Within a class which inherits from `ModSystem`, add these 2 functions:
+Create a class which inherits from `ModSystem` with the following code:
 ```
-[JITWhenModsEnabled("Remnants")]
-public void LoadWorldGenTesting()
-{
-    // get an instance of the console, which is used to add commands and tests
-    MenuConsoleSystem console = ModContent.GetInstance<WorldGenTesting.UI.MenuConsoleSystem>();
+public class TestingHelper : ModSystem {
 
-    Test test1 = 
-}
+    [JITWhenModsEnabled("WorldGenTesting")] // this will prevent tModLoader from trying to load Generation Testing's code when the mod is not loaded.
+    public void LoadWorldGenTesting()
+    {
+        // get an instance of the mod, which is used to add commands and tests
+        Mod testingMod = ModContent.GetInstance<WorldGenTesting.WorldGenTesting>();
 
-public override void OnModLoad()
-{
-    if (ModLoader.HasMod("WorldGenTesting"))
-        LoadWorldGenTesting();
+        testingMod.AddTest(new Test(
+            ModContent.GetInstance<ExampleMod>(), // get an instance of YOUR mod
+            () => {
+                // execute any code here
+
+                // return null for a successful test, and a string for a failure. the string should contain a helpful message explaining what went wrong.
+                return null;
+            },
+            "ExampleTest" // name the test anything you like
+        ));
+    }
+
+    public override void OnModLoad()
+    {
+        if (ModLoader.HasMod("WorldGenTesting"))
+            LoadWorldGenTesting();
+    }
 }
 ```
+This code will add a test `ExampleTest` to the console when your mod is loaded.
+
+## Usage
+
+While in the main menu press tilde (`) to toggle the console, and enter `help` for a list of commands. To run the test above, type the command `test ExampleTest` into the console and press enter.
