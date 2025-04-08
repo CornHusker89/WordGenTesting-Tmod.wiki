@@ -61,6 +61,8 @@ In the main menu press `tilde` (typically just under the `escape` key) to toggle
 
 Generation Testing includes a few helpful methods for easily testing world generation inside `TestingHelper.cs`, like `TakeScreenshot` and `MakeWorld`. Creating worlds then taking screenshots of generation in small regions (such as around a house) is an effective way of mass-scale testing. _Protip - include world seeds in filenames so you can recreate anything you see!_
 
+A practical example of using this can be found in my other mod, https://github.com/CornHusker89/SpawnHouses-Tmod (in `ModHelper.cs` and `Testing/SpawnHousesTesting`)
+
 ## Troubleshooting
 
 If you get a message like this - ![](https://github.com/user-attachments/assets/5e4f9565-c4d8-4fb6-8403-fe9e56b21af7) This means you need to include `weakReferences = WorldGenTesting` in you mod's `build.txt`.
