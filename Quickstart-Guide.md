@@ -61,7 +61,7 @@ In the main menu press `tilde` (typically just under the `escape` key) to toggle
 
 Generation Testing includes a few helpful methods for easily testing world generation inside `TestingHelper.cs`, like `TakeScreenshot` and `MakeWorld`. Creating worlds then taking screenshots of generation in small regions (such as around a house) is an effective way of mass-scale testing. _Protip - include world seeds in filenames so you can recreate anything you see!_
 
-Note - `TakeScreenshot` does not take into account a few tile properties, like slopes, some styles, paint, and liquids.
+Note - `TakeScreenshot` saves into `Terraria/tModLoader/SavedGenerationScreenshots/<filename>.png` and does not take into account a few tile properties, such as slopes, some styles, paint, and liquids.
 
 A practical example of using this can be found in my other mod, https://github.com/CornHusker89/SpawnHouses-Tmod (in `ModHelper.cs` and `Testing/SpawnHousesTesting.cs`)
 
