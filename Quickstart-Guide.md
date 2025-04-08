@@ -48,8 +48,8 @@ public class TestingHelper : ModSystem {
     }
 }
 ```
-This code will add a test `ExampleTest` to the console when your mod is loaded.
+This code will add the test `ExampleTest` to the console when your mod is loaded.
 
 ## Usage
 
-While in the main menu press tilde (typically just under the `escape` key) to toggle the console, and enter `help` for a list of commands. To run the test above, type the command `test ExampleTest` into the console and press enter.
+While in the main menu press tilde (typically just under the `escape` key) to toggle the console, and enter `help` for a list of commands. To run the test above, type the command `test ExampleTest` into the console and press enter. The testing code will be run, and you will get an output looking like this - 
