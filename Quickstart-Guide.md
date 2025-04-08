@@ -15,7 +15,9 @@ In your mod's `.csproj`, add the lines:
     </Reference>
   </ItemGroup>
 ```
-In my example, the filepath to WorldGenTesting's `.dll` was `..\..\ModReader\WorldGenTesting\WorldGenTesting.dll`, and it might be different for your project. Setting this path in the `.csproj` allows your IDE to read WorldGenTesting's `.dll`, allowing autocomplete and other useful features.
+To get Generation Testing's `.dll`, you must go to ingame, then Main Menu > Manage Mods > Generation Testing > Press it's `?` > Extract. This will create a `.dll` for Generation Testing and show it's filepath. The filepath you need to put into the `.csproj` is a shortened version, and `..\..\ModReader\WorldGenTesting\WorldGenTesting.dll`, should work once you've extracted the Generation Testing.
+
+In some IDEs, you must also link the assembly (`.dll`) to enable autocomplete and other features. However, this is IDE-specific so I won't provide instructions for that here. A google search is typically enough to find a method for your IDE.
 
 ## Implementation
 
@@ -27,7 +29,7 @@ public class TestingHelper : ModSystem {
     public void LoadWorldGenTesting()
     {
         // get an instance of the mod, which is used to add commands and tests
-        Mod testingMod = ModContent.GetInstance<WorldGenTesting.WorldGenTesting>();
+        var testingMod = ModContent.GetInstance<WorldGenTesting.WorldGenTesting>();
 
         testingMod.AddTest(new Test(
             ModContent.GetInstance<ExampleMod>(), // get an instance of YOUR mod
@@ -52,4 +54,12 @@ This code will add the test `ExampleTest` to the console when your mod is loaded
 
 ## Usage
 
-While in the main menu press tilde (typically just under the `escape` key) to toggle the console, and enter `help` for a list of commands. To run the test above, type the command `test ExampleTest` into the console and press enter. The testing code will be run, and you will get an output looking like this - 
+While in the main menu press tilde (typically just under the `escape` key) to toggle the console, and enter `help` for a list of commands. To run the test above, type the command `test ExampleTest` into the console and press enter. The testing code will be run, and you will get an output looking like 
+[this](https://github.com/user-attachments/assets/f58df593-29dc-4513-9097-120b22168af0)
+
+
+
+
+## Troubleshooting
+
+If you get a message like [this](https://github.com/user-attachments/assets/5e4f9565-c4d8-4fb6-8403-fe9e56b21af7), you must include `weakReferences = WorldGenTesting` in you mod's `build.txt`.
