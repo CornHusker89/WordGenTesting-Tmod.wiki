@@ -54,12 +54,13 @@ This code will add the test `ExampleTest` to the console when your mod is loaded
 
 ## Usage
 
-While in the main menu press tilde (typically just under the `escape` key) to toggle the console, and enter `help` for a list of commands. To run the test above, type the command `test ExampleTest` into the console and press enter. The testing code will be run, and you will get an output looking like 
-![this](https://github.com/user-attachments/assets/f58df593-29dc-4513-9097-120b22168af0)
+In the main menu press `tilde` (typically just under the `escape` key) to toggle the console and enter `help` for a list of commands. To run the test above, type the command `test ExampleTest` into the console and press enter. The testing code will be run, and you will get an output looking like this. ![](https://github.com/user-attachments/assets/f58df593-29dc-4513-9097-120b22168af0) You can also enter `test ExampleTest <number of counts>` (example: `test ExampleTest 3`) to execute a test any number of times.
 
 
+## Further Steps
 
+Generation Testing includes a few helpful methods for easily testing world generation inside `TestingHelper.cs`, like `TakeScreenshot` and `MakeWorld`. Creating worlds then taking screenshots of generation in small regions (such as around a house) is an effective way of mass-scale testing. _Protip - include world seeds in filenames so you can recreate anything you see!_
 
 ## Troubleshooting
 
-If you get a message like ![this](https://github.com/user-attachments/assets/5e4f9565-c4d8-4fb6-8403-fe9e56b21af7), you must include `weakReferences = WorldGenTesting` in you mod's `build.txt`.
+If you get a message like this - ![](https://github.com/user-attachments/assets/5e4f9565-c4d8-4fb6-8403-fe9e56b21af7) This means you need to include `weakReferences = WorldGenTesting` in you mod's `build.txt`.
