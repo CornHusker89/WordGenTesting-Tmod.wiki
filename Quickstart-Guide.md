@@ -15,7 +15,7 @@ In your mod's `.csproj`, add the lines:
     </Reference>
   </ItemGroup>
 ```
-To get Generation Testing's `.dll`, you must go to ingame, then Main Menu > Manage Mods > Generation Testing > Press it's `?` > Extract. This will create a `.dll` for Generation Testing and show it's filepath. The filepath you need to put into the `.csproj` is a shortened version, and `..\..\ModReader\WorldGenTesting\WorldGenTesting.dll`, should work once you've extracted the Generation Testing.
+To get Generation Testing's `.dll`, you must go to ingame, then Main Menu > Manage Mods > Generation Testing > Press it's `?` > Extract. This will create a `.dll` for Generation Testing and show it's filepath. The filepath you need to put into the `.csproj` is a shortened version, and `..\..\ModReader\WorldGenTesting\WorldGenTesting.dll`, should work once you've extracted Generation Testing.
 
 In some IDEs, you must also link the assembly (`.dll`) to enable autocomplete and other features. However, this is IDE-specific so I won't provide instructions for that here. A google search is typically enough to find a method for your IDE.
 
